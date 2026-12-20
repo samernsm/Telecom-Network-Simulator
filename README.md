@@ -1,5 +1,9 @@
 # Telecom Network Simulator
 
+![CI](https://github.com/samernsm/Telecom-Network-Simulator/actions/workflows/tests.yml/badge.svg)
+![Python](https://img.shields.io/badge/Python-3.12-blue)
+![Coverage](https://img.shields.io/badge/Coverage-96.89%25-brightgreen)
+
 A Python-based Telecom Network Monitoring and Automation Platform designed to simulate network stations, inject faults, detect alarms, monitor network health, and expose monitoring data through a REST API.
 
 ## Project Overview
@@ -22,6 +26,8 @@ The platform also exposes REST API endpoints using FastAPI and includes automate
 - REST API using FastAPI.
 - API automation testing using Pytest.
 - HTML test reporting.
+- Automated CI pipeline using GitHub Actions.
+- Code coverage measurement and validation.
 
 ## Technology Stack
 
@@ -29,10 +35,37 @@ The platform also exposes REST API endpoints using FastAPI and includes automate
 - FastAPI
 - Uvicorn
 - Pytest
+- pytest-cov
 - Pydantic
 - HTTPX
 - Python Logging
 - CSV
+- Git and GitHub
+- GitHub Actions
+
+## CI/CD & Code Coverage
+
+This project uses GitHub Actions for Continuous Integration.
+
+Every push or pull request to the `main` branch automatically triggers:
+
+- Python environment setup.
+- Dependency installation.
+- Automated test execution.
+- Code coverage measurement.
+- Minimum code coverage validation (95%).
+
+### Latest Test Results
+
+| Metric | Result |
+|---|---:|
+| Total Tests | 41 |
+| Passed | 41 |
+| Failed | 0 |
+| Code Coverage | 96.89% |
+| Minimum Required Coverage | 95% |
+
+Coverage is measured using `pytest-cov`.
 
 ## Project Structure
 
@@ -133,6 +166,18 @@ Run API tests only:
 python -m pytest tests/test_api.py -v
 ```
 
+Measure code coverage:
+
+```bash
+python -m pytest --cov=app --cov=api --cov=simulator --cov-report=term-missing
+```
+
+Run tests with a minimum coverage requirement of 95%:
+
+```bash
+python -m pytest --cov=app --cov=api --cov=simulator --cov-report=term-missing --cov-fail-under=95
+```
+
 Generate an HTML test report:
 
 ```bash
@@ -141,17 +186,15 @@ python -m pytest -v --html=reports/full_test_report.html --self-contained-html
 
 ## Test Results
 
-Initial project test execution:
+Latest successful test execution:
 
 - Total automated tests: 41
 - Passed: 41
 - Failed: 0
+- Code coverage: 96.89%
+- Minimum coverage requirement: 95%
 
-API test execution:
-
-- API tests: 14
-- Passed: 14
-- Failed: 0
+All tests passed locally and through GitHub Actions.
 
 ## Example Network Monitoring Results
 
@@ -180,6 +223,8 @@ This project demonstrates practical skills in:
 - Backend development.
 - Network monitoring concepts.
 - Automated validation and reporting.
+- Code coverage analysis.
+- CI/CD pipeline implementation.
 - Logging and troubleshooting.
 
 ## Author
